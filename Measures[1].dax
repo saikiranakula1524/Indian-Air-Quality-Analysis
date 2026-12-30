@@ -1,0 +1,8 @@
+Average PM2.5 = AVERAGE(AirQuality[PM2_5])
+Average AQI = AVERAGE(AirQuality[AQI])
+Cities = DISTINCTCOUNT(AirQuality[City])
+Days Observed = DISTINCTCOUNT(AirQuality[Date])
+Poor or Worse Days = CALCULATE(DISTINCTCOUNT(AirQuality[Date]), AirQuality[AQI] > 200)
+Average PM10 = AVERAGE(AirQuality[PM10])
+YoY PM2.5 % = VAR Previous = CALCULATE([Average PM2.5], DATEADD('Calendar'[Date], -1, YEAR)) RETURN DIVIDE([Average PM2.5] - Previous, Previous)
+-- Create Calendar = CALENDAR(MIN(AirQuality[Date]),MAX(AirQuality[Date])); mark it as date table and relate Calendar[Date] to AirQuality[Date].
